@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LocalAds — Post & Find Local Offers</title>
+  <style>
+    :root{--accent:#0b74de;--muted:#666}
+    body{font-family:Inter,system-ui,Arial;margin:0;color:#111;background:#f7f9fc}
+    header{background:white;padding:18px 20px;box-shadow:0 1px 4px rgba(10,20,40,.06);display:flex;align-items:center;justify-content:space-between}
+    .brand{font-weight:700;color:var(--accent)}
+    .container{max-width:980px;margin:28px auto;padding:0 16px}
+    .hero{display:flex;gap:20px;align-items:center;justify-content:space-between;background:white;padding:22px;border-radius:10px}
+    .search{flex:1}
+    .actions{display:flex;gap:10px}
+    .button{background:var(--accent);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+    .outline{background:white;border:1px solid #e0e6ef;color:var(--accent)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+    .card{background:white;padding:12px;border-radius:10px;box-shadow:0 1px 3px rgba(12,20,40,.04)}
+    .card h4{margin:6px 0;font-size:16px}
+    .muted{color:var(--muted);font-size:13px}
+    footer{margin:30px 0;text-align:center;color:var(--muted)}
+    .modal{position:fixed;inset:0;display:none;background:rgba(0,0,0,.45);align-items:center;justify-content:center;padding:20px}
+    .modal.open{display:flex}
+    .modal .panel{width:100%;max-width:760px;background:white;padding:18px;border-radius:10px}
+    label{display:block;font-size:13px;margin:8px 0 4px}
+    input[type=text],textarea{width:100%;padding:8px;border-radius:6px;border:1px solid #dde6f2;background:#fbfdff}
+    .row{display:flex;gap:10px}
+    .row > *{flex:1}
+    .small{font-size:12px;color:var(--muted)}
+    a.contact-link{color:var(--accent);text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">LocalAds</div>
+    <nav class="actions">
+      <button class="outline" id="browseBtn">Browse ads</button>
+      <button class="button" id="postBtn">Post an ad</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="search">
+        <h1>Find or post local ads — jobs, services, buy & sell</h1>
+        <p class="muted">Quick search, secure contacts, and featured listings for businesses.</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <input id="q" type="text" placeholder="Search for 'phone', 'plumber', 'bike'..." style="flex:1;padding:10px;border-radius:8px;border:1px solid #e6eef9" />
+          <button class="button" onclick="doSearch()">Search</button>
+        </div>
+      </div>
+      <div style="width:220px;text-align:center">
+        <img src="https://via.placeholder.com/180x120?text=Ads" alt="ads" style="border-radius:8px" />
+        <p class="small">Start by posting your first ad — it's free.</p>
+      </div>
+    </section>
+
+    <h3 style="margin-top:18px">Latest listings</h3>
+    <div id="listings" class="grid">
+      <!-- Sample ad with ID:1 -->
+      <div class="card">
+        <div class="muted">ID: 1 • Services • Kigali</div>
+        <h4>Freelance web design & small business sites</h4>
+        <div class="muted">
+          From Rwf 25,000 · Contact: 
+          <a class="contact-link" href="tel:+250736446062">0736446062</a> · 
+          <a class="contact-link" href="mailto:habumugishaelissa11@gmail.com">habumugishaelissa11@gmail.com</a>
+        </div>
+        <p class="small" style="margin-top:8px">Seller: Habumugisha Elissa — Kigali, Rwanda. I build simple, fast sites and help small businesses advertise online.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div style="margin-bottom:6px">
+      <small>LocalAds — connect locally. Protect against scams: never send money before meeting.</small>
+    </div>
+    <div class="small">
+      Owner demo contact — Habumugisha Elissa · Kigali, Rwanda · 
+      <a href="mailto:habumugishaelissa11@gmail.com" class="contact-link">habumugishaelissa11@gmail.com</a> · 
+      <a class="contact-link" href="tel:+250736446062">0736446062</a>
+    </div>
+  </footer>
+
+  <!-- POST AD modal -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <div class="panel">
+      <h3>Post an ad</h3>
+      <form id="adForm" onsubmit="submitForm(event)">
+        <label>Title</label>
+        <input id="title" type="text" required maxlength="80" placeholder="Example: 'Honda motorbike in Kigali - good condition'">
+        <label>Description</label>
+        <textarea id="desc" rows="4" required maxlength="200"></textarea>
+        <div class="row">
+          <div>
+            <label>Price</label>
+            <input id="price" type="text" placeholder="e.g., Rwf 150,000 or Negotiable">
+          </div>
+          <div>
+            <label>Location</label>
+            <input id="location" type="text" placeholder="City or area" value="Kigali, Rwanda">
+          </div>
+        </div>
+        <label>Contact phone or email</label>
+        <input id="contact" type="text" required value="0736446062 / habumugishaelissa11@gmail.com">
+        <div style="margin-top:10px;display:flex;gap:8px;justify-content:flex-end">
+          <button type="button" class="outline" onclick="closeModal()">Cancel</button>
+          <button class="button" type="submit">Submit & Preview</button>
+        </div>
+        <p class="small" style="margin-top:8px">We recommend verifying buyers/sellers in person. Avoid upfront transfers for unknown parties.</p>
+      </form>
+    </div>
+  </div>
+
+<script>
+  let nextId = 2; // next ID after sample ad
+  let ads = [
+    {
+      id: 1,
+      title: "Freelance web design & small business sites",
+      desc: "Services • Kigali",
+      price: "From Rwf 25,000",
+      location: "Kigali",
+      contact: "0736446062 / habumugishaelissa11@gmail.com"
+    }
+  ];
+
+  const modal = document.getElementById('modal');
+  document.getElementById('postBtn').onclick = openModal;
+  document.getElementById('browseBtn').onclick = ()=>window.scrollTo({top:350,behavior:'smooth'});
+
+  function openModal(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false') }
+  function closeModal(){ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true') }
+
+  function submitForm(e){
+    e.preventDefault();
+    const ad = {
+      id: nextId++,
+      title: document.getElementById('title').value.trim() || 'Untitled ad',
+      desc: document.getElementById('desc').value.trim() || 'No description provided',
+      price: document.getElementById('price').value.trim(),
+      location: document.getElementById('location').value.trim() || 'Kigali, Rwanda',
+      contact: document.getElementById('contact').value.trim() || '0736446062 / habumugishaelissa11@gmail.com',
+      postedAt: new Date().toISOString()
+    };
+    ads.push(ad);
+    addCard(ad);
+    closeModal();
+    document.getElementById('adForm').reset();
+    document.getElementById('location').value = 'Kigali, Rwanda';
+    document.getElementById('contact').value = '0736446062 / habumugishaelissa11@gmail.com';
+  }
+
+  function addCard(ad){
+    const container = document.getElementById('listings');
+    const card = document.createElement('div');
+    card.className='card';
+    card.setAttribute('data-id', ad.id);
+    card.innerHTML = `
+      <div class="muted">ID: ${ad.id} • ${ad.desc.slice(0,40)} • ${ad.location||'Unknown'}</div>
+      <h4>${escapeHtml(ad.title)}</h4>
+      <div class="muted">${ad.price||'Price on request'} · Contact: ${escapeHtml(ad.contact)}</div>
+    `;
+    container.prepend(card);
+  }
+
+  function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function doSearch(){
+    const query = document.getElementById('q').value.toLowerCase().trim();
+    const container = document.getElementById('listings');
+    container.innerHTML = '';
+    if(!query){ 
+      ads.forEach(ad => addCard(ad));
+      return;
+    }
+    const results = ads.filter(ad =>
+      ad.title.toLowerCase().includes(query) ||
+      ad.desc.toLowerCase().includes(query) ||
+      ad.location.toLowerCase().includes(query)
+    );
+    if(results.length === 0){
+      container.innerHTML = '<p class="small">No ads found matching your search.</p>';
+    } else {
+      results.forEach(ad => addCard(ad));
+    }
+  }
+</script>
+</body>
+</html>
